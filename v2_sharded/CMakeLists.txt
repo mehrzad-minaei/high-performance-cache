@@ -5,7 +5,7 @@ add_library(v2_sharded INTERFACE)
 target_include_directories(v2_sharded INTERFACE include)
 
 # v2 depends on v1's LRUCache interface target
-target_link_libraries(v2_sharded INTERFACE v1_cache)
+target_link_libraries(v2_sharded INTERFACE v1_baseline)
 
 # Build tests if enabled at root
 if(BUILD_TESTING)

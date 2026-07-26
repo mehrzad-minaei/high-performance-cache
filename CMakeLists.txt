@@ -7,11 +7,14 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # Option to toggle building unit tests globally
 option(BUILD_TESTING "Build unit tests" ON)
 
+include(FetchContent)
+
+# ------------------------------------------------------------------------------
+# 1. Google Test (Unit Testing)
+# ------------------------------------------------------------------------------
 if(BUILD_TESTING)
     enable_testing()
 
-    # Centrally fetch and configure Google Test
-    include(FetchContent)
     FetchContent_Declare(
         googletest
         URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
@@ -24,7 +27,23 @@ if(BUILD_TESTING)
     include(GoogleTest)
 endif()
 
-# Subdirectories
+# ------------------------------------------------------------------------------
+# 2. Google Benchmark (Performance Testing)
+# ------------------------------------------------------------------------------
+# Disable internal Google Benchmark tests and docs to speed up build time
+set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
+set(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+
+FetchContent_Declare(
+    googlebenchmark
+    GIT_REPOSITORY https://github.com/google/benchmark.git
+    GIT_TAG v1.8.3
+)
+FetchContent_MakeAvailable(googlebenchmark)
+
+# ------------------------------------------------------------------------------
+# 3. Subdirectories
+# ------------------------------------------------------------------------------
 add_subdirectory(v1_baseline)
 add_subdirectory(v2_sharded)
 add_subdirectory(v3_frequency)
